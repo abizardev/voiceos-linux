@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoiceOS</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M3 6.5L17.2 25.5H3V6.5Z" fill="#0d1424" />
+            <circle cx="23.5" cy="20" r="5.5" fill="#0d1424" />
+          </svg>
+          <span>VoiceOS</span>
+          <span class="brand-tag">Linux</span>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-item active" data-page="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+            Home
+          </button>
+          <button class="nav-item" data-page="dictionary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8.5h6"/></svg>
+            Dictionary
+          </button>
+          <button class="nav-item" data-page="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            History
+          </button>
+          <button class="nav-item" data-page="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l1.9-1.5-2-3.4-2.2.9a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.6a7 7 0 0 0-2 1.2l-2.2-.9-2 3.4 1.9 1.5a7 7 0 0 0 0 2.4l-1.9 1.5 2 3.4 2.2-.9a7 7 0 0 0 2 1.2l.4 2.6h4.4l.4-2.6a7 7 0 0 0 2-1.2l2.2.9 2-3.4-1.9-1.5c.06-.4.1-.8.1-1.2Z"/></svg>
+            Settings
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-card">
+          <h4>Dictation mode</h4>
+          <p>Press the shortcut, speak, and release. Your words land in the focused app.</p>
+          <div class="keys" aria-label="Ctrl Shift Space"><span class="key">Ctrl</span><span class="key">Shift</span><span class="key">Space</span></div>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">O</div>
+          <div>
+            <div class="profile-name">Operator</div>
+            <div class="profile-sub">Local · Deepgram</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- HOME -->
+        <section class="page active" id="page-home">
+          <div class="page-head">
+            <h1>Dictation</h1>
+            <p>Speak instead of typing. VoiceOS turns messy speech into clean text, right where your cursor is.</p>
+          </div>
+
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="dot"></span> VoiceOS Dictation</span>
+              <h2>Talk. It lands<br /><span class="soft">clean.</span></h2>
+              <p class="lead">No filler, proper punctuation, your names spelled the way you spell them. Powered by Deepgram <strong id="heroModel">nova-3</strong>.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="toggleBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+                  <span id="toggleLabel">Start dictating</span>
+                </button>
+                <button class="btn btn-ghost" id="openSettingsBtn">Settings</button>
+              </div>
+              <div class="status-row">
+                <span class="status-dot idle" id="stateDot"></span>
+                <span class="status-text" id="stateText"><strong>Ready.</strong> Press Ctrl + Shift + Space or click start.</span>
+              </div>
+              <div class="status-text" id="livePreview" style="margin-top:6px; min-height:18px; color:#64748b;"></div>
+            </div>
+            <div class="hero-side">
+              <div class="orb" id="orb">
+                <div class="orb-inner"><span class="line"></span><span class="line short"></span><span class="line"></span><span class="line short"></span></div>
+                <div class="orb-pill">
+                  <span class="logo">
+                    <svg width="11" height="11" viewBox="0 0 32 32" fill="none"><path d="M3 6.5L17.2 25.5H3V6.5Z" fill="#0d1424"/><circle cx="23.5" cy="20" r="5.5" fill="#0d1424"/></svg>
+                  </span>
+                  <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="label">Sessions</div><div class="value" id="statSessions">0</div></div>
+            <div class="stat"><div class="label">Words dictated</div><div class="value" id="statWords">0</div></div>
+            <div class="stat"><div class="label">Time saved</div><div class="value" id="statTime">0<small>m</small></div></div>
+          </div>
+
+          <div class="section-head">
+            <h3>Recent dictations</h3>
+            <button class="link" id="seeAllHistory">View all</button>
+          </div>
+          <div class="list" id="recentList"></div>
+        </section>
+
+        <!-- DICTIONARY -->
+        <section class="page" id="page-dictionary">
+          <div class="page-head">
+            <h1>Dictionary</h1>
+            <p>Names, products, and acronyms that Deepgram should know. Sent as keyterms on every dictation.</p>
+          </div>
+          <div class="card">
+            <h3>Add a keyword</h3>
+            <p class="hint">Use the exact spelling you want inserted. Short, single terms work best.</p>
+            <div class="grid-2">
+              <div class="field"><label for="dictText">Keyword</label><input class="input" id="dictText" maxlength="80" placeholder="e.g. WakoAI" /></div>
+              <div class="field"><label for="dictDesc">Description <span style="color:#94a3b8;font-weight:400">(optional)</span></label><input class="input" id="dictDesc" maxlength="160" placeholder="How it sounds or what it means" /></div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="addDictBtn">Add keyword</button>
+          </div>
+          <div class="list" id="dictList"></div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="page" id="page-history">
+          <div class="page-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;">
+            <div>
+              <h1>History</h1>
+              <p>Every dictation is saved locally on this device.</p>
+            </div>
+            <button class="btn btn-sm btn-danger" id="clearHistoryBtn">Clear all</button>
+          </div>
+          <div class="list" id="historyList"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="page-settings">
+          <div class="page-head">
+            <h1>Settings</h1>
+            <p>Deepgram connection, language, formatting, and microphone.</p>
+          </div>
+
+          <div class="card">
+            <h3>Deepgram</h3>
+            <p class="hint">Audio streams directly from this machine to Deepgram. The key is stored locally in <code>~/.config/voiceos-linux/store.json</code> (mode 600).</p>
+            <div class="field">
+              <label for="apiKey">API key</label>
+              <div class="input-row">
+                <input class="input" id="apiKey" type="password" placeholder="Paste your Deepgram API key" autocomplete="off" />
+                <button class="btn btn-sm" id="toggleKeyBtn" type="button">Show</button>
+              </div>
+              <div class="desc">Get one at console.deepgram.com. You can also set <code>DEEPGRAM_API_KEY</code> in the environment.</div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="model">Model</label>
+                <select class="select" id="model">
+                  <option value="nova-3">nova-3 (recommended)</option>
+                  <option value="nova-2">nova-2</option>
+                  <option value="enhanced">enhanced</option>
+                  <option value="base">base</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="language">Language</label>
+                <select class="select" id="language">
+                  <option value="en">English</option>
+                  <option value="id">Bahasa Indonesia</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                  <option value="de">Deutsch</option>
+                  <option value="pt">Português</option>
+                  <option value="it">Italiano</option>
+                  <option value="nl">Nederlands</option>
+                  <option value="ja">日本語</option>
+                  <option value="ko">한국어</option>
+                  <option value="zh">中文</option>
+                  <option value="hi">हिन्दी</option>
+                  <option value="ar">العربية</option>
+                  <option value="ru">Русский</option>
+                  <option value="tr">Türkçe</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Polish</h3>
+            <p class="hint">How aggressively transcripts are cleaned up before insertion. Deepgram smart formatting and punctuation are always on.</p>
+            <div class="segmented" id="polishSegmented">
+              <button class="segment" data-style="none" type="button"><span class="t">None</span><span class="d">Raw transcript as spoken.</span></button>
+              <button class="segment active" data-style="light" type="button"><span class="t">Light</span><span class="d">Remove fillers, fix capitalization.</span></button>
+              <button class="segment" data-style="polished" type="button"><span class="t">Polished</span><span class="d">Light + sentence cleanup and punctuation spacing.</span></button>
+              <button class="segment" data-style="ai" type="button"><span class="t">AI Polish</span><span class="d">LLM cleanup with your system prompt.</span></button>
+            </div>
+          </div>
+
+          <div class="card" id="aiCard">
+            <h3>AI Polish</h3>
+            <p class="hint">Used when the polish style is <strong>AI Polish</strong>. The raw transcript and system prompt go to an OpenAI-compatible <code>/chat/completions</code> endpoint. If the call fails, VoiceOS falls back to the local Polished style.</p>
+            <div class="grid-2">
+              <div class="field">
+                <label for="aiBaseUrl">Base URL</label>
+                <input class="input" id="aiBaseUrl" placeholder="https://api.openai.com/v1" />
+                <div class="desc">OpenAI, OpenRouter, Groq, DeepSeek, etc. Full <code>/chat/completions</code> URL also accepted.</div>
+              </div>
+              <div class="field">
+                <label for="aiModel">Model</label>
+                <input class="input" id="aiModel" placeholder="gpt-4o-mini" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="aiApiKey">API key</label>
+              <div class="input-row">
+                <input class="input" id="aiApiKey" type="password" placeholder="Paste your AI provider API key" autocomplete="off" />
+                <button class="btn btn-sm" id="toggleAiKeyBtn" type="button">Show</button>
+              </div>
+              <div class="desc">Stored locally next to the Deepgram key. Or set <code>AI_POLISH_API_KEY</code> / <code>OPENAI_API_KEY</code>.</div>
+            </div>
+            <div class="field">
+              <label for="aiSystemPrompt">System prompt</label>
+              <textarea class="input" id="aiSystemPrompt" rows="6" spellcheck="false"></textarea>
+              <div class="desc">Tell the model how to clean up dictation: fix mistakes, remove filler words, keep meaning, output text only.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Microphone &amp; behavior</h3>
+            <div class="field">
+              <label for="micDevice">Input device</label>
+              <select class="select" id="micDevice"><option value="">System default</option></select>
+              <div class="desc" id="micHint">Devices are enumerated from the system audio stack.</div>
+            </div>
+            <div class="toggle-row">
+              <div><div class="t">Context awareness</div><div class="d">Store window title alongside sessions for future formatting.</div></div>
+              <label class="switch"><input type="checkbox" id="contextAwareness" /><span></span></label>
+            </div>
+          </div>
+
+          <div class="save-bar">
+            <button class="btn btn-primary" id="saveSettingsBtn">Save settings</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- first run modal -->
+    <div class="modal-backdrop" id="setupModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+        <h2 id="setupTitle">Connect Deepgram</h2>
+        <p>VoiceOS Linux needs a Deepgram API key to transcribe speech in real time. Paste it below. It stays on this machine and is used only to open your own Deepgram WebSocket.</p>
+        <div class="field">
+          <label for="setupKey">Deepgram API key</label>
+          <input class="input" id="setupKey" type="password" placeholder="Paste your API key" autocomplete="off" />
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="setupLaterBtn">Later</button>
+          <button class="btn btn-primary" id="setupSaveBtn">Save &amp; start</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

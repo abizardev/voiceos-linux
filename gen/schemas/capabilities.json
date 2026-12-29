@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Default capability for VoiceOS Linux","local":true,"windows":["main","pill"],"permissions":["core:default","global-shortcut:default"]}}
